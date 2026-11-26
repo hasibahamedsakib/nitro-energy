@@ -4,7 +4,26 @@ A fully responsive, animation-rich landing page and mini-store built from the
 [“3d Animation Energy Drink Website” Figma file](https://www.figma.com/design/cD0AuCsGC0zrupvtxeeUzI/3d-Animation-Energy-Drink-Website-%E2%9A%A1--Community-?node-id=1-2&m=dev)
 for the **Ontenet Digital Ltd. — Frontend Developer** technical task.
 
-> **Live:** _add Vercel URL here_ · **Repo:** _add GitHub URL here_
+> **🔗 Live:** [nitro-energy-drink.vercel.app](https://nitro-energy-drink.vercel.app/) · **📦 Repo:** [github.com/hasibahamedsakib/nitro-energy](https://github.com/hasibahamedsakib/nitro-energy)
+
+---
+
+## 🎯 Try these two interactions
+
+### 1. Choose a flavour → the whole site changes colour
+1. Scroll to the **lineup** at the end of the hero (or click **Shop** in the navbar).
+2. Click any can in the lineup, **or** pick a flavour from the list in **Choose your flavour**. The list works with the keyboard too (↑ ↓ ← → Home End).
+3. What happens:
+   - The current can **spins out** and the new flavour **spins in** (GSAP, with direction-aware rotation).
+   - The rotating text ring turns, the flavour name slides up, and the taste bars (caffeine, intensity, sweetness) animate to their new values.
+   - The **site-wide theme colour** fades to the new flavour: buttons, glows, the NITRO wordmark, the custom cursor and even the WebGL particles. `--accent` is a registered CSS `@property`, so the browser tweens the colour itself with no React re-render.
+
+### 2. Add to cart → the can flies into the bag
+1. Set a quantity with **− / +** and press **Add to cart**.
+2. What happens:
+   - A copy of the can **jumps up, spins and flies along a curve** into the cart icon in the navbar (GSAP timeline from the button to the cart position).
+   - The cart badge **bumps** with an elastic scale, and the button briefly says *“Added — let’s go!”*.
+   - Click the bag to open the **cart drawer**. Cart lines slide in, quantities can be edited, shipping is free over 50 $, and the cart is kept in `localStorage`, so it survives a refresh.
 
 ---
 

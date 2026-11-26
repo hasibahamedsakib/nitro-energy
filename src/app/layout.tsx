@@ -20,7 +20,7 @@ const display = Russo_One({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nitro-energy.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nitro-energy-drink.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
