@@ -120,11 +120,11 @@ export function Contact() {
             <h3 className="text-xs uppercase tracking-[0.3em] text-white/40">Say hello</h3>
             <ul className="mt-4 space-y-2 text-white/75">
               <li>
-                <a href="mailto:hello@nitro-energy.example" className="hover:text-accent">
-                  hello@nitro-energy.example
+                <a href="mailto:dev.hasibahamed@gmail.com" className="break-all hover:text-accent">
+                  dev.hasibahamed@gmail.com
                 </a>
               </li>
-              <li>Mohakhali DOHS, Dhaka</li>
+              <li>Dhanmondi, Dhaka 1205</li>
               <li>Sat – Thu · 10:00 – 19:00</li>
             </ul>
           </address>
