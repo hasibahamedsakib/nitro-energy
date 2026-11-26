@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ NITRO — 3D Animated Energy Drink Website
 
-## Getting Started
+A fully responsive, animation-rich landing page and mini-store built from the
+[“3d Animation Energy Drink Website” Figma file](https://www.figma.com/design/cD0AuCsGC0zrupvtxeeUzI/3d-Animation-Energy-Drink-Website-%E2%9A%A1--Community-?node-id=1-2&m=dev)
+for the **Ontenet Digital Ltd. — Frontend Developer** technical task.
 
-First, run the development server:
+> **Live:** _add Vercel URL here_ · **Repo:** _add GitHub URL here_
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ✨ Highlights
+
+| Area | What's inside |
+| --- | --- |
+| **Figma → code** | All three frames (Hero · “Since 2002 Producing” · 5-can lineup) rebuilt with the original assets, colours (`#E0E600`, radial `#7D8000 → #E0E600`), Outfit typeface, spacing and layout ratios (sizes converted from the 1920px artboard to `vw` / `svh`). |
+| **Scroll storytelling** | One pinned stage (GSAP ScrollTrigger, scrubbed) moves a single can through the three Figma frames: wordmark letters explode outward → the can grows over the athlete photo → it turns upright and **lands exactly in the lineup slot** (landing point measured live with `getBoundingClientRect`, recalculated on resize). |
+| **WebGL** | React Three Fiber particle field: 1,600 GPU-animated sparks in a custom GLSL shader, in a single draw call. Responds to the cursor and scroll velocity, follows the theme colour, and pauses when off-screen. |
+| **Live theming** | Picking a flavour re-themes the **whole site** (buttons, glows, particles, wordmark). `--accent` is registered with `@property`, so the browser itself animates the colour change. |
+| **Micro-interactions** | Preloader that tracks real image loading, magnetic buttons, custom cursor, 3D mouse-tilt, a can that flies into the cart, spotlight cards, a footer wordmark that “charges” under the cursor, and marquees whose speed reacts to scroll velocity. |
+| **Store logic** | Flavour switcher (accessible tabs with arrow keys), quantity stepper, cart drawer with free-shipping threshold, `localStorage` persistence (sanitised on load), focus trap and Esc to close. |
+| **REST API** | `POST /api/subscribe` route handler with server-side validation, used by the newsletter form (loading, error and success states). |
+| **Responsive** | Mobile-first. The pinned story re-choreographs on phones via `gsap.matchMedia`; the gallery turns into native swipe with scroll-snap; there is a full-screen animated mobile menu. |
+| **A11y** | Semantic landmarks, skip link, ARIA tabs/dialogs, visible focus rings, `prefers-reduced-motion` respected (Lenis off, intros shortened, particle count reduced). |
+| **SEO / perf** | Static page (SSG), metadata + OG image, JSON-LD product list, `next/font` self-hosting, WebP assets (~1 MB total), lazy-loaded WebGL chunk, and a single RAF loop shared by Lenis and GSAP. |
+
+## 🧱 Tech stack
+
+- **Next.js 16** (App Router, SSG, Route Handlers) · **React 19** · **TypeScript**
+- **Tailwind CSS v4** (design tokens via `@theme`)
+- **GSAP 3** — ScrollTrigger, SplitText, `useGSAP` · **Lenis** smooth scroll
+- **Three.js / React Three Fiber** — custom shader material
+- **Jest + React Testing Library** · ESLint · GitHub Actions CI
+
+## 🗂 Structure
+
+```
+src/
+├─ app/                 layout (fonts, metadata), page (sections + JSON-LD), api/subscribe
+├─ components/
+│  ├─ sections/         HeroStage · Marquee · Showcase · Features · Gallery · Contact
+│  ├─ three/            EnergyField (R3F + GLSL)
+│  ├─ ui/               Magnetic, Cursor, icons
+│  └─ Navbar, CartDrawer, Preloader, Newsletter
+├─ context/             FlavorContext · CartContext (+ pure reducer) · ScrollContext (Lenis)
+├─ data/flavors.ts      single source of truth for products
+└─ lib/                 gsap registration, validation
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm test           # Jest + RTL
+npm run lint && npm run typecheck
+npm run build && npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ☁️ Deploy (Vercel)
 
-## Learn More
+1. Push to GitHub → import the repo on [vercel.com/new](https://vercel.com/new) (zero config).
+2. Optional: set `NEXT_PUBLIC_SITE_URL` to the production URL for absolute OG links.
 
-To learn more about Next.js, take a look at the following resources:
+## 📝 Notes & decisions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Font:** the Figma file uses *Sakana*, a commercial typeface. I used **Russo One** (free, similar heavy and wide tech style), loaded through `next/font`. Swapping it is a one-line change in `layout.tsx`.
+- **Assets** were exported from the Figma file and converted to WebP.
+- The checkout is a front-end demo: no payment is processed.

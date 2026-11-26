@@ -1,0 +1,16 @@
+"use client";
+
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import { useGSAP } from "@gsap/react";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+  gsap.defaults({ ease: "power3.out", duration: 1 });
+  if (process.env.NODE_ENV !== "production") {
+    (window as unknown as Record<string, unknown>).__ST = ScrollTrigger;
+  }
+}
+
+export { gsap, ScrollTrigger, SplitText, useGSAP };
