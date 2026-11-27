@@ -2,6 +2,11 @@
 @import "lenis/dist/lenis.css";
 
 /* Registered so the theme colour can be *animated* when the flavour changes. */
+/* Landscape screens ≥768px — mirrors WIDE_QUERY in HeroStage.tsx (GSAP matchMedia). */
+@custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 1/1));
+/* Very short viewports (phones in landscape) — drop secondary copy. */
+@custom-variant short (@media (max-height: 520px));
+
 @property --accent {
   syntax: "<color>";
   inherits: true;
@@ -145,6 +150,11 @@ img {
 }
 
 @layer utilities {
+  /* Display face is always the heavy italic cut (Sakana stand-in). */
+  .font-display {
+    font-style: italic;
+    font-weight: 900;
+  }
   .no-scrollbar {
     scrollbar-width: none;
   }

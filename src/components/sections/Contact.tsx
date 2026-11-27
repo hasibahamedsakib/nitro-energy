@@ -16,7 +16,7 @@ export function Contact() {
 
   useGSAP(
     () => {
-      const split = SplitText.create(".cta-title", { type: "lines,chars", mask: "lines" });
+      const split = SplitText.create(".cta-title", { type: "words,chars", mask: "words" });
       gsap.from(split.chars, {
         yPercent: 110,
         rotate: 8,
@@ -74,7 +74,7 @@ export function Contact() {
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <p className="eyebrow">Contact</p>
-          <h2 id="cta-title" className="cta-title mt-6 font-display text-[13vw] uppercase leading-[0.9] md:text-[7.5vw]">
+          <h2 id="cta-title" className="cta-title mt-6 text-balance font-display text-[11vw] uppercase leading-[0.95] md:text-[7vw] xl:text-[6.5vw]">
             Ready to get <span className="text-accent">charged?</span>
           </h2>
           <div className="mt-12 flex flex-col gap-12 md:flex-row md:items-end md:justify-between">

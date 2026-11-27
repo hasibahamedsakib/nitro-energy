@@ -143,7 +143,7 @@ export function Showcase() {
   };
 
   return (
-    <section ref={root} id="shop" aria-label="Shop the range" className="relative overflow-clip bg-ink py-24 md:py-36">
+    <section ref={root} id="shop" aria-label="Shop the range" className="relative overflow-clip bg-ink py-20 md:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap">
         <p className="shop-bg-word text-outline font-display text-[26vw] uppercase leading-none opacity-60">
           {flavor.taste.split(" ").slice(-1)[0]} · Nitro · {flavor.taste.split(" ").slice(-1)[0]}

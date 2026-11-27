@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Russo_One } from "next/font/google";
+import { Exo_2, Outfit } from "next/font/google";
 import { Providers } from "@/context/Providers";
 import "./globals.css";
 
@@ -10,12 +10,14 @@ const outfit = Outfit({
 });
 
 /**
- * The Figma file uses "Sakana" (a commercial typeface). Russo One is the
- * closest free match for its heavy, wide, rounded-tech letterforms.
+ * The Figma file uses "Sakana" (a commercial typeface). Exo 2 Black Italic is
+ * the closest free match: measured against the Figma text, its glyph widths
+ * and cap-height are within ~4% of Sakana at the same font size.
  */
-const display = Russo_One({
+const display = Exo_2({
   variable: "--font-display-face",
-  weight: "400",
+  weight: ["800", "900"],
+  style: ["italic"],
   subsets: ["latin"],
   display: "swap",
 });

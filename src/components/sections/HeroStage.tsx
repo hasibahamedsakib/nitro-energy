@@ -15,6 +15,8 @@ const EnergyField = dynamic(() => import("../three/EnergyField"), { ssr: false }
 const LETTERS = ["N", "I", "T", "R", "O"];
 const ABOUT_LINES = ["Since", "2002", "Prod", "ucing"];
 const CENTER = 2; // index of Nitro Green — the hero can lands in this slot
+/** Landscape screens ≥768px get the side-by-side Figma layout; everything else stacks. */
+const WIDE_QUERY = "(min-width: 768px) and (min-aspect-ratio: 1/1)";
 
 /**
  * One pinned 100svh stage that tells the Figma story in three acts while you scroll:
@@ -102,8 +104,9 @@ export function HeroStage() {
 
       mm.add(
         {
-          desktop: "(min-width: 768px)",
-          mobile: "(max-width: 767.98px)",
+          // Must mirror the `wide:` Tailwind variant in globals.css.
+          desktop: WIDE_QUERY,
+          mobile: `not all and ${WIDE_QUERY}`,
         },
         (ctx) => {
           const { desktop } = ctx.conditions as { desktop: boolean };
@@ -154,11 +157,18 @@ export function HeroStage() {
           )
             .to(".hero-bar", { y: 60, autoAlpha: 0, duration: 1 }, 0)
             .to(".scroll-hint", { autoAlpha: 0, duration: 0.5 }, 0)
+            // Act 2: the can stands almost upright *between* the photo and the
+            // headline, so it frames the photo instead of covering it.
+            // (can body ≈ 83% of the PNG width, so scale is solved for body length)
             .to(
               can,
-              desktop
-                ? { scale: 1.48, x: "2vw", y: "-4vh", rotation: -4, duration: 3 }
-                : { scale: 1.08, y: "-14vh", rotation: -6, duration: 3 },
+              {
+                rotation: -84,
+                x: () => (desktop ? 0.02 : 0.3) * el.offsetWidth,
+                y: () => (desktop ? 0.03 : 0.18) * el.offsetHeight,
+                scale: () => ((desktop ? 0.74 : 0.44) * el.offsetHeight) / (can.offsetWidth * 0.83),
+                duration: 3,
+              },
               0,
             )
             .fromTo(
@@ -230,14 +240,14 @@ export function HeroStage() {
 
       {/* ── Act 2: athlete photo ── */}
       <div
-        className="about-media absolute left-[5vw] top-[12svh] h-[40svh] w-[90vw] overflow-hidden rounded-[28px] md:left-[2.6vw] md:top-[11svh] md:h-[82svh] md:w-[46vw]"
+        className="about-media absolute left-[5vw] top-[calc(var(--header-h)+1svh)] h-[32svh] w-[90vw] overflow-hidden rounded-[28px] wide:left-[3.3vw] wide:top-[12svh] wide:h-[78svh] wide:w-[42vw]"
         style={{ clipPath: "inset(100% 0% 0% 0% round 28px)" }}
       >
         <Image
           src="/images/athlete.webp"
           alt="Footballer striking the ball, energy trailing from his boot"
           fill
-          sizes="(min-width: 768px) 46vw, 90vw"
+          sizes="(min-width: 768px) 42vw, 90vw"
           className="object-cover object-[50%_35%] grayscale"
         />
         <div className="absolute inset-0 mix-blend-color" style={{ background: "var(--glow)", opacity: 0.18 }} />
@@ -245,19 +255,19 @@ export function HeroStage() {
       </div>
 
       {/* ── Act 1: giant wordmark ── */}
-      <div className="hero-title-mouse pointer-events-none absolute inset-x-0 top-[40%] -translate-y-1/2 md:top-[46%]">
-        <h1 className="flex select-none justify-center font-display leading-[0.8] tracking-[-0.03em] [perspective:800px]">
+      <div className="hero-title-mouse pointer-events-none absolute inset-x-0 top-[40%] -translate-y-1/2 wide:top-[45.3%]">
+        <h1 className="relative -top-[0.053em] flex select-none justify-center font-display text-[min(30.1vw,64svh)] leading-[0.8] tracking-[-0.01em] [perspective:800px]">
           <span className="sr-only">NITRO energy drink</span>
           {LETTERS.map((l, i) => (
             <span key={i} aria-hidden="true" className="hero-letter inline-block">
-              <span className="hero-letter-in text-nitro inline-block text-[30vw] md:text-[29.6vw]">{l}</span>
+              <span className="hero-letter-in text-nitro inline-block">{l}</span>
             </span>
           ))}
         </h1>
       </div>
 
       {/* ── Travelling can ── */}
-      <div className="can-travel absolute left-1/2 top-[40%] z-10 w-[88vw] md:top-[47%] md:w-[46vw]">
+      <div className="can-travel absolute left-1/2 top-[40%] z-10 w-[88vw] wide:top-[47%] wide:w-[min(46vw,97.8svh)]">
         <div className="can-intro">
           <div className="can-mouse [transform-style:preserve-3d]">
             <div className="can-float">
@@ -275,21 +285,24 @@ export function HeroStage() {
         </div>
       </div>
 
-      {/* ── Act 2: copy (sits above the can, like Figma) ── */}
-      <div className="absolute bottom-[7svh] left-[6vw] right-[6vw] z-20 md:bottom-auto md:left-[64vw] md:right-[2vw] md:top-[15svh]">
-        <h2 className="font-display uppercase text-accent" aria-label="Since 2002 producing energy">
+      {/* ── Act 2: copy — Figma "Hero tagline": 185px/1920 ≈ 10vw, 4 tight lines ── */}
+      <div className="absolute bottom-[6svh] left-[6vw] right-[6vw] z-20 wide:bottom-auto wide:left-[64vw] wide:right-[2vw] wide:top-[13svh]">
+        <h2
+          className="font-display uppercase text-accent text-[min(15vw,9svh)] tracking-[-0.03em] wide:text-[min(10vw,16svh)]"
+          aria-label="Since 2002 producing energy"
+        >
           {ABOUT_LINES.map((line) => (
-            <span key={line} aria-hidden="true" className="block overflow-hidden pb-[0.06em]">
-              <span className="about-line block text-[17vw] leading-[0.66] tracking-[-0.03em] md:text-[min(9.6vw,15svh)]">{line}</span>
+            <span key={line} aria-hidden="true" className="block overflow-hidden pb-[0.03em] pr-[0.12em]">
+              <span className="about-line block leading-[0.86]">{line}</span>
             </span>
           ))}
         </h2>
-        <div className="about-sub mt-6 max-w-sm opacity-0 md:mt-10">
-          <p className="text-sm leading-relaxed text-white/75 md:text-base">
+        <div className="about-sub mt-5 max-w-[58vw] opacity-0 wide:mt-8 wide:max-w-sm short:hidden">
+          <p className="text-sm leading-relaxed text-white/75 wide:text-base">
             Two decades of turning raw ambition into liquid energy. Brewed for athletes, makers and night owls who
             refuse to run on empty.
           </p>
-          <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-white/15 pt-5">
+          <dl className="mt-6 hidden grid-cols-3 gap-4 border-t border-white/15 pt-5 wide:grid [@media(max-height:780px)]:hidden">
             {[
               ["24+", "Years"],
               ["38", "Countries"],
@@ -297,7 +310,7 @@ export function HeroStage() {
             ].map(([v, k]) => (
               <div key={k}>
                 <dt className="sr-only">{k}</dt>
-                <dd className="font-display text-2xl text-white md:text-3xl">{v}</dd>
+                <dd className="font-display text-2xl text-white wide:text-3xl">{v}</dd>
                 <dd className="mt-1 text-[11px] uppercase tracking-[0.2em] text-white/50" aria-hidden="true">
                   {k}
                 </dd>
@@ -308,15 +321,15 @@ export function HeroStage() {
       </div>
 
       {/* ── Act 3: lineup ── */}
-      <div className="absolute inset-x-0 top-[calc(var(--header-h)+3svh)] z-10 text-center md:top-[calc(var(--header-h)+1svh)]">
-        <div className="lineup-head flex flex-col items-center gap-2 overflow-hidden">
+      <div className="absolute inset-x-0 top-[calc(var(--header-h)+3svh)] z-10 text-center wide:top-[calc(var(--header-h)+1svh)]">
+        <div className="lineup-head flex flex-col items-center gap-2 overflow-hidden short:hidden">
           <p className="eyebrow opacity-0">The lineup</p>
-          <h2 className="font-display text-[8vw] uppercase leading-none opacity-0 md:text-[3.4vw]">
+          <h2 className="font-display text-[8vw] uppercase leading-none opacity-0 wide:text-[3.4vw]">
             Pick your <span className="text-accent">charge</span>
           </h2>
         </div>
       </div>
-      <ul className="lineup absolute inset-x-0 bottom-[15svh] z-10 flex items-end justify-center gap-[1.5vw] px-[2vw] md:bottom-[4svh] md:gap-[3.2vw]">
+      <ul className="lineup absolute inset-x-0 bottom-[17svh] z-10 flex items-end justify-center gap-[1.5vw] px-[2vw] wide:bottom-[4svh] wide:gap-[3.2vw]">
         {FLAVORS.map((f, i) => {
           const isCenter = i === CENTER;
           return (
@@ -342,19 +355,19 @@ export function HeroStage() {
                       sizes="(min-width: 768px) 12vw, 20vw"
                       className={`slot-can h-auto ${
                         isCenter
-                          ? "w-[21vw] opacity-0 md:w-[min(19vw,calc(52svh*0.397))]"
-                          : "w-[17vw] md:w-[min(15vw,calc(42svh*0.407))]"
+                          ? "w-[21vw] opacity-0 wide:w-[min(19vw,calc(52svh*0.397))]"
+                          : "w-[17vw] wide:w-[min(15vw,calc(42svh*0.407))]"
                       }`}
                     />
                   </span>
                 </button>
               </div>
-              <div className="slot-info mt-3 text-center opacity-0 md:mt-4">
-                <p className={`font-display uppercase leading-tight ${isCenter ? "text-[2.6vw] md:text-[1.15vw]" : "text-[2.2vw] md:text-[0.95vw]"}`}>
+              <div className="slot-info mt-3 text-center opacity-0 wide:mt-4">
+                <p className={`font-display uppercase leading-tight ${isCenter ? "text-[max(10px,2.6vw)] wide:text-[max(12px,1.15vw)]" : "text-[max(9px,2.2vw)] wide:text-[max(11px,0.95vw)]"}`}>
                   {f.name}
                 </p>
-                <p className="mt-0.5 hidden text-[10px] uppercase tracking-[0.18em] text-white/45 md:block">{f.taste}</p>
-                <p className="mt-1 text-[2.6vw] font-semibold md:text-sm" style={{ color: f.accent }}>
+                <p className="mt-0.5 hidden text-[10px] uppercase tracking-[0.18em] text-white/45 wide:block short:hidden">{f.taste}</p>
+                <p className="mt-1 text-[max(10px,2.6vw)] font-semibold wide:text-sm" style={{ color: f.accent }}>
                   {formatPrice(f.price)}
                 </p>
               </div>
@@ -364,9 +377,9 @@ export function HeroStage() {
       </ul>
 
       {/* ── Act 1: bottom bar (Figma: copy · CTAs · socials) ── */}
-      <div className="hero-bar absolute inset-x-0 bottom-[4svh] z-20 md:bottom-[7svh]">
-        <div className="container-x flex flex-col items-center gap-5 md:flex-row md:items-end md:justify-between">
-          <p className="hero-bar-item max-w-[22rem] text-center text-xs uppercase leading-relaxed text-white/80 md:text-left md:text-sm">
+      <div className="hero-bar absolute inset-x-0 bottom-[4svh] z-20 wide:bottom-[12svh] short:bottom-[5svh]">
+        <div className="container-x flex flex-col items-center gap-5 wide:flex-row wide:items-end wide:justify-between">
+          <p className="hero-bar-item max-w-[22rem] text-center short:hidden text-xs uppercase leading-relaxed text-white/80 wide:text-left wide:text-sm">
             Zero sugar. 160mg natural caffeine. Engineered for the ones who never hit pause.
           </p>
           <div className="hero-bar-item flex items-center gap-4">
@@ -407,7 +420,7 @@ export function HeroStage() {
         </div>
       </div>
 
-      <div className="scroll-hint pointer-events-none absolute bottom-[1.5svh] left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex" aria-hidden="true">
+      <div className="scroll-hint pointer-events-none absolute bottom-[1.5svh] left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-2 wide:flex" aria-hidden="true">
         <span className="h-8 w-px overflow-hidden bg-white/15">
           <span className="block h-1/2 w-full animate-[scrollhint_1.6s_ease-in-out_infinite] bg-accent" />
         </span>

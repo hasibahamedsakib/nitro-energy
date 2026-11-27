@@ -76,7 +76,7 @@ export function Features() {
   );
 
   return (
-    <section ref={root} id="features" aria-label="Why Nitro" className="relative bg-ink py-24 md:py-36">
+    <section ref={root} id="features" aria-label="Why Nitro" className="relative bg-ink py-20 md:py-28">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
@@ -95,7 +95,7 @@ export function Features() {
             onPointerMove={spotlight}
             className={`${card} min-h-[26rem] md:col-span-2 lg:row-span-2 lg:min-h-0`}
           >
-            <div className="relative z-10 max-w-[16rem]">
+            <div className="relative z-10 max-w-[60%] sm:max-w-[16rem]">
               <p className="text-xs uppercase tracking-[0.3em] text-accent">The formula</p>
               <h3 className="mt-4 font-display text-3xl uppercase leading-tight md:text-4xl">
                 Brewed for performance
@@ -115,7 +115,7 @@ export function Features() {
               width={653}
               height={1646}
               sizes="240px"
-              className="feature-can absolute -bottom-10 right-4 w-40 md:right-10 md:w-52 lg:w-56"
+              className="feature-can absolute -bottom-10 -right-2 w-28 sm:right-4 sm:w-40 md:right-10 md:w-52 lg:w-56"
             />
           </article>
 
